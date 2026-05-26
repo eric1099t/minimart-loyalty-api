@@ -1,0 +1,50 @@
+[
+    {
+        "member_id": "MEM001",
+        "name": "Alex",
+        "status": "ACTIVE",
+        "tier": "GOLD",
+        "balance": 500000.0,
+        "points": 120
+    },
+    {
+        "member_id": "MEM002",
+        "name": "Bob",
+        "status": "LOCKED",
+        "tier": "BRONZE",
+        "balance": 20000.0,
+        "points": 5
+    },
+    {
+        "member_id": "MEM003",
+        "name": "Linh",
+        "status": "ACTIVE",
+        "tier": "SILVER",
+        "balance": 100000.0,
+        "points": 45
+    },
+    {
+        "member_id": "MEM004",
+        "name": "Cris",
+        "status": "ACTIVE",
+        "tier": "GOLD",
+        "balance": 10000000.0,
+        "points": 9000
+    },
+    {
+        "member_id": "MEM005",
+        "name": "Harry",
+        "status": "LOCKED",
+        "tier": "SILVER",
+        "balance": 100000.0,
+        "points": 100
+    },
+    {
+        "member_id": "MEM016",
+        "name": "Keria",
+        "status": "ACTIVE",
+        "tier": "GOLD",
+        "balance": 900000.0,
+        "points": 100009
+    }
+]

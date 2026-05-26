@@ -1,0 +1,25 @@
+📦 mini_mart_project
+ ├── members.json       # Két sắt: Lưu trữ dữ liệu gốc bền vững dưới ổ cứng
+ ├── models.py          # Khuôn mẫu: Định nghĩa Enum và Pydantic Models (Validation)
+ ├── database.py        # Thủ kho: Đọc/Ghi dữ liệu giữa Redis và file JSON
+ ├── services.py        # Kế toán: Xử lý logic trừ tiền, tính điểm, xét hạng thành viên
+ └── main.py            # Lễ tân: Tiếp nhận HTTP Requests và trả về JSON Responses
+
+ 3. Đặc tả dữ liệu (Data Specification)
+ 
+ 3.1. Các trạng thái và Hạng thành viên (Mã hóa trong models.py)
+ Trạng thái (MemberStatus): ACTIVE (Đang hoạt động), LOCKED (Bị khóa thẻ).
+ Hạng thành viên (MemberTier): BRONZE (Đồng), SILVER (Bạc), GOLD (Vàng).
+ 3.2. Cách lưu trữ dữ liệu trong Redis (Mã hóa trong database.py)
+
+ Với mỗi thành viên có mã là {member_id} (Ví dụ: MEM001), dữ liệu phải được bóc tách làm 2 ngăn trên RAM:
+ Ngăn lưu số dư (Redis String):
+ Key dạng: wallet:{member_id} -> Giá trị là Số tiền trong ví (Kiểu Float).
+ Key dạng: points:{member_id} -> Giá trị là Số điểm tích lũy (Kiểu Int).
+ Mục đích: Dùng để cộng/trừ tiền và điểm siêu tốc bằng lệnh incrbyfloat và incrby.
+ 
+ Ngăn lưu thông tin cá nhân (Redis Hash):
+ Key dạng: member:{member_id} -> Lưu một Dictionary gồm:
+ name: Tên khách hàng (String).
+ status: Trạng thái (ACTIVE hoặc LOCKED).
+ tier: Hạng thành viên (BRONZE, SILVER, hoặc GOLD).

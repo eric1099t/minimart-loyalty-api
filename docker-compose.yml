@@ -1,0 +1,37 @@
+services:
+  # --- 1. REDIS ---
+  redis:
+    image: redis:7-alpine
+    container_name: minimart-redis
+    restart: always
+    ports:
+      - "${REDIS_EXTERNAL_PORT}:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - minimart_network
+
+  # --- 2. FASTAPI ---
+  backend:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: minimart-backend
+    restart: always
+    depends_on:
+      - redis
+    ports:
+      - "${APP_PORT}:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./members.json:/app/members.json
+    networks:
+      - minimart_network
+
+volumes:
+  redis_data:
+
+networks:
+  minimart_network:
+    driver: bridge
